@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        id="cordova-plugin-age-signal"
+        version="1.0.0">
+    <name>AgeSignal</name>
+    <description>Asks Apple Declared Age Range (iOS 26+) and Google Play Age Signals (Android) whether the user meets a required age.</description>
+    <license>MIT</license>
+    <keywords>cordova,age,signal,verification,ios,android</keywords>
+    <engines>
+        <engine name="cordova" version=">=10.0.0" />
+        <engine name="cordova-ios" version=">=7.0.0" />
+    </engines>
+
+    <js-module src="www/AgeSignal.js" name="AgeSignal">
+        <clobbers target="AgeSignal" />
+    </js-module>
+
+    <platform name="ios">
+        <framework src="DeclaredAgeRange.framework" weak="true" />
+        <source-file src="src/ios/AgeSignalPlugin.swift" />
+        <!-- A wildcard, because cordova-ios 7 does not find the entitlements files by their exact names. -->
+        <config-file target="*-Debug.plist" parent="com.apple.developer.declared-age-range">
+            <true />
+        </config-file>
+        <config-file target="*-Release.plist" parent="com.apple.developer.declared-age-range">
+            <true />
+        </config-file>
+        <config-file target="config.xml" parent="/*">
+            <feature name="AgeSignal">
+                <param name="ios-package" value="AgeSignalPlugin" />
+            </feature>
+        </config-file>
+    </platform>
+
+    <platform name="android">
+        <framework src="com.google.android.play:age-signals:0.0.6" />
+        <source-file src="src/android/AgeSignalPlugin.java" target-dir="src/cordova/plugin/agesignal" />
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="AgeSignal">
+                <param name="android-package" value="cordova.plugin.agesignal.AgeSignalPlugin" />
+            </feature>
+        </config-file>
+    </platform>
+</plugin>

@@ -1,0 +1,17 @@
+{
+  "name": "cordova-plugin-age-signal",
+  "version": "1.0.0",
+  "description": "Apple Declared Age Range and Google Play Age Signals for Cordova",
+  "license": "MIT",
+  "private": true,
+  "cordova": {
+    "id": "cordova-plugin-age-signal",
+    "platforms": ["ios", "android"]
+  },
+  "keywords": ["ecosystem:cordova", "cordova-ios", "cordova-android", "age", "signal"],
+  "engines": {
+    "cordovaDependencies": {
+      "1.0.0": { "cordova": ">=10.0.0", "cordova-ios": ">=7.0.0" }
+    }
+  }
+}
