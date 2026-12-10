@@ -6,12 +6,28 @@
   "private": true,
   "cordova": {
     "id": "cordova-plugin-age-signal",
-    "platforms": ["ios", "android"]
+    "platforms": [
+      "ios",
+      "android"
+    ]
   },
-  "keywords": ["ecosystem:cordova", "cordova-ios", "cordova-android", "age", "signal"],
+  "keywords": [
+    "ecosystem:cordova",
+    "cordova-ios",
+    "cordova-android",
+    "age",
+    "signal"
+  ],
   "engines": {
     "cordovaDependencies": {
-      "1.0.0": { "cordova": ">=10.0.0", "cordova-ios": ">=7.0.0" }
+      "1.0.0": {
+        "cordova": ">=10.0.0",
+        "cordova-ios": ">=7.0.0"
+      }
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YaroslavG/cordova-plugin-age-signal.git"
   }
 }

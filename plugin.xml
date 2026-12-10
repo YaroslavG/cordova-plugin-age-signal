@@ -6,6 +6,7 @@
     <description>Asks Apple Declared Age Range (iOS 26+) and Google Play Age Signals (Android) whether the user meets a required age.</description>
     <license>MIT</license>
     <keywords>cordova,age,signal,verification,ios,android</keywords>
+    <repository url="https://github.com/YaroslavG/cordova-plugin-age-signal.git" />
     <engines>
         <engine name="cordova" version=">=10.0.0" />
         <engine name="cordova-ios" version=">=7.0.0" />

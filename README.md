@@ -13,7 +13,7 @@ merged into one plugin and changed to build with cordova-ios 7 and 8 and cordova
 ## Install
 
 ```
-cordova plugin add https://github.com/<owner>/cordova-plugin-age-signal.git#v1.0.0
+cordova plugin add https://github.com/YaroslavG/cordova-plugin-age-signal.git#v1.0.0
 ```
 
 ## Usage
