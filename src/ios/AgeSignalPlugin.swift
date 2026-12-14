@@ -125,55 +125,22 @@ class AgeSignalPlugin: CDVPlugin {
         }
     }
 
-    /// `confirmed` exists from iOS 26.5. Before that it cannot be returned, so the second switch ends with `default`.
+    /// Only the cases of the first Declared Age Range release are named, so the
+    /// plugin builds with any Xcode 26 SDK (Appflow uses Xcode 26.3, where for
+    /// example `confirmed` from the iOS 26.5 SDK does not exist). The others are
+    /// reported as OTHER; the app does not use this field for its decision.
     @available(iOS 26.0, *)
     private func declarationName(_ declaration: AgeRangeService.AgeRangeDeclaration?) -> String? {
         guard let declaration = declaration else {
             return nil
-        }
-        if #available(iOS 26.5, *) {
-            switch declaration {
-            case .selfDeclared:
-                return "SELF_DECLARED"
-            case .guardianDeclared:
-                return "GUARDIAN_DECLARED"
-            case .confirmed:
-                return "CONFIRMED"
-            case .paymentChecked:
-                return "PAYMENT_CHECKED"
-            case .governmentIDChecked:
-                return "GOVERNMENT_ID_CHECKED"
-            case .checkedByOtherMethod:
-                return "CHECKED_BY_OTHER_METHOD"
-            case .guardianPaymentChecked:
-                return "GUARDIAN_PAYMENT_CHECKED"
-            case .guardianGovernmentIDChecked:
-                return "GUARDIAN_GOVERNMENT_ID_CHECKED"
-            case .guardianCheckedByOtherMethod:
-                return "GUARDIAN_CHECKED_BY_OTHER_METHOD"
-            @unknown default:
-                return "UNKNOWN"
-            }
         }
         switch declaration {
         case .selfDeclared:
             return "SELF_DECLARED"
         case .guardianDeclared:
             return "GUARDIAN_DECLARED"
-        case .paymentChecked:
-            return "PAYMENT_CHECKED"
-        case .governmentIDChecked:
-            return "GOVERNMENT_ID_CHECKED"
-        case .checkedByOtherMethod:
-            return "CHECKED_BY_OTHER_METHOD"
-        case .guardianPaymentChecked:
-            return "GUARDIAN_PAYMENT_CHECKED"
-        case .guardianGovernmentIDChecked:
-            return "GUARDIAN_GOVERNMENT_ID_CHECKED"
-        case .guardianCheckedByOtherMethod:
-            return "GUARDIAN_CHECKED_BY_OTHER_METHOD"
         default:
-            return "UNKNOWN"
+            return "OTHER"
         }
     }
 
