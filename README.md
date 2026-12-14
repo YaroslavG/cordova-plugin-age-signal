@@ -44,4 +44,4 @@ Declared Age Range capability in the Apple Developer account.
 - iOS: `import Cordova` only when the module exists (cordova-ios 8); cordova-ios 7 uses the bridging header.
 - iOS: entitlements are matched by `*-Debug.plist` / `*-Release.plist`, which cordova-ios 7 resolves.
 - Android: removed the Google Play Services availability check, so `play-services-base` is not needed.
-- iOS: builds with Xcode 26.2 and later. `ageRangeDeclaration` names only `SELF_DECLARED` and `GUARDIAN_DECLARED`; other methods are `OTHER`.
+- iOS: builds with Xcode 26.2 and later. `ageRangeDeclaration` names only `SELF_DECLARED` and `GUARDIAN_DECLARED`; other methods are `OTHER`. Error codes are `NOT_AVAILABLE`, `INVALID_REQUEST` or `UNKNOWN` (the iOS 27 SDK error cases are not named).

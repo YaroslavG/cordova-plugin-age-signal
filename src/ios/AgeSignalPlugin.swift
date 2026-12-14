@@ -163,13 +163,9 @@ class AgeSignalPlugin: CDVPlugin {
             return "NOT_AVAILABLE"
         case .invalidRequest:
             return "INVALID_REQUEST"
-        case .declinedOnboarding:
-            return "DECLINED_ONBOARDING"
-        case .invalidAccount:
-            return "INVALID_ACCOUNT"
-        case .network:
-            return "NETWORK"
-        @unknown default:
+        default:
+            // invalidAccount, declinedOnboarding and network exist only in the iOS 27 SDK;
+            // naming them would break the build with Xcode 26 (Appflow uses Xcode 26.3).
             return "UNKNOWN"
         }
     }
